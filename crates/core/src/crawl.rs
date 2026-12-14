@@ -1980,10 +1980,7 @@ fn robots_match_len(pattern: &str, path: &str) -> Option<usize> {
             }
             pos += seg.len();
         } else {
-            match path[pos..].find(seg) {
-                Some(idx) => pos += idx + seg.len(),
-                None => return None,
-            }
+            pos += path[pos..].find(seg)? + seg.len();
         }
     }
     // `$` requires the match to reach the end of the path (unless the pattern
